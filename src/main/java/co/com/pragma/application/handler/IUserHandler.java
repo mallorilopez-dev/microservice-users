@@ -1,0 +1,8 @@
+package co.com.pragma.application.handler;
+
+import co.com.pragma.application.dto.request.OwnerRequestDto;
+import co.com.pragma.application.dto.response.UserResponseDto;
+
+public interface IUserHandler {
+    UserResponseDto saveOwner(OwnerRequestDto ownerRequestDto);
+}
