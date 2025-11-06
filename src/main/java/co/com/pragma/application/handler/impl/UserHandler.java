@@ -31,4 +31,10 @@ public class UserHandler implements IUserHandler {
         return userResponseMapper.toResponse(savedModel);
     }
 
+    @Override
+    public UserResponseDto getUserById(Long id) {
+        UserModel userFound = userServicePort.getUserById(id);
+        return userResponseMapper.toResponse(userFound);
+    }
+
 }

@@ -2,6 +2,7 @@ package co.com.pragma.infrastructure.exceptionhandler;
 
 import co.com.pragma.domain.exception.DomainException;
 import co.com.pragma.infrastructure.exception.NoDataFoundException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -14,6 +15,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @ControllerAdvice
+@Slf4j
 public class ControllerAdvisor {
 
     private static final String MESSAGE = "message";
@@ -21,6 +23,7 @@ public class ControllerAdvisor {
     @ExceptionHandler(NoDataFoundException.class)
     public ResponseEntity<Map<String, String>> handleNoDataFoundException(
             NoDataFoundException ignoredNoDataFoundException) {
+        log.warn("NoDataFoundException: {}", ignoredNoDataFoundException.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(Collections.singletonMap(MESSAGE, ExceptionResponse.NO_DATA_FOUND.getMessage()));
     }
@@ -28,6 +31,7 @@ public class ControllerAdvisor {
     @ExceptionHandler(DomainException.class)
     public ResponseEntity<Map<String, String>> handleDomainException(DomainException domainException) {
         String msg = domainException.getMessage() == null ? ExceptionResponse.DOMAIN_EXCEPTION.getMessage() : domainException.getMessage();
+        log.warn("DomainException: {}", domainException.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(Collections.singletonMap(MESSAGE, msg));
     }
@@ -43,7 +47,7 @@ public class ControllerAdvisor {
             String errorMessage = error.getDefaultMessage();
             errors.put(fieldName, errorMessage);
         });
-
+        log.warn("Error de validación en el DTO de entrada. Campos afectados: {}", errors);
         return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
     }
 }

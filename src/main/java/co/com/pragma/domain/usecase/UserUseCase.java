@@ -6,6 +6,7 @@ import co.com.pragma.domain.model.UserModel;
 import co.com.pragma.domain.spi.IRolePersistencePort;
 import co.com.pragma.domain.spi.IUserPersistencePort;
 import co.com.pragma.domain.spi.IPasswordEncryptPort;
+import co.com.pragma.infrastructure.exception.NoDataFoundException;
 
 
 public class UserUseCase implements IUserServicePort {
@@ -43,6 +44,16 @@ public class UserUseCase implements IUserServicePort {
         userModel.setPassword(encrypted);
 
         return userPersistencePort.saveUser(userModel);
+    }
+
+    @Override
+    public UserModel getUserById(Long id) {
+        UserModel user = userPersistencePort.findUserById(id);
+
+        if (user == null) {
+            throw new NoDataFoundException("Usuario no encontrado con ID: " + id);
+        }
+        return user;
     }
 
 }

@@ -5,4 +5,5 @@ import co.com.pragma.application.dto.response.UserResponseDto;
 
 public interface IUserHandler {
     UserResponseDto saveOwner(OwnerRequestDto ownerRequestDto);
+    UserResponseDto getUserById(Long id);
 }
