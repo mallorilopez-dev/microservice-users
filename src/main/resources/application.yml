@@ -14,3 +14,16 @@ spring:
     show-sql: true
 appDescription: "Plaza de Comidas - ms-user"
 appVersion: "1.0.0"
+
+security:
+  jwt:
+    # Genera un secreto en Base64. Ejemplo (NO USES ESTE, GENERA EL TUYO):
+    # En Linux/Mac: openssl rand -base64 32
+    secret: "7ZrclFiaeUIdz6jSWJVBKRWMLz2bgnbY1RlEelutjZd"
+
+    # Tiempo de expiración. 3600 segundos = 1 hora
+    expiration-seconds: 36000
+
+logging:
+  level:
+    org.springframework.security: DEBUG

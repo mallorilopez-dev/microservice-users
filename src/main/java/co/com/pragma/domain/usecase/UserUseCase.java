@@ -2,11 +2,11 @@ package co.com.pragma.domain.usecase;
 
 import co.com.pragma.domain.api.IUserServicePort;
 import co.com.pragma.domain.exception.DomainException;
+import co.com.pragma.domain.exception.NoDataFoundException;
 import co.com.pragma.domain.model.UserModel;
 import co.com.pragma.domain.spi.IRolePersistencePort;
 import co.com.pragma.domain.spi.IUserPersistencePort;
 import co.com.pragma.domain.spi.IPasswordEncryptPort;
-import co.com.pragma.infrastructure.exception.NoDataFoundException;
 
 
 public class UserUseCase implements IUserServicePort {

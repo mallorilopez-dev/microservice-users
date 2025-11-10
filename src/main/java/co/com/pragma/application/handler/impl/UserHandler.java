@@ -25,7 +25,6 @@ public class UserHandler implements IUserHandler {
     @Override
     public UserResponseDto saveOwner(OwnerRequestDto ownerRequestDto) {
         UserModel userModel = userRequestMapper.toUserModel(ownerRequestDto);
-        userModel.setRole(Role.PROPIETARIO.name());
         UserModel savedModel = userServicePort.saveUser(userModel);
 
         return userResponseMapper.toResponse(savedModel);

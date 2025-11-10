@@ -30,4 +30,14 @@ public class UserJpaAdapter implements IUserPersistencePort {
                 .map(userEntityMapper::toUserModel)
                 .orElse(null);
     }
+
+    @Override
+    public UserModel findByEmail(String email) {
+        UserEntity userEntity = userRepository.findByEmail(email);
+
+        if (userEntity == null) {
+            return null;
+        }
+        return userEntityMapper.toUserModel(userEntity);
+    }
 }

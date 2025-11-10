@@ -1,7 +1,7 @@
 package co.com.pragma.infrastructure.exceptionhandler;
 
 import co.com.pragma.domain.exception.DomainException;
-import co.com.pragma.infrastructure.exception.NoDataFoundException;
+import co.com.pragma.domain.exception.NoDataFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

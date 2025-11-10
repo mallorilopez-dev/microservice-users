@@ -12,15 +12,21 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
 import java.util.Map;
+
+import static org.springframework.security.authorization.AuthorityAuthorizationManager.hasRole;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/user")
 public class UserRestController {
-
     private final IUserHandler userHandler;
 
     @Operation(summary = "Agregar un nuevo propietario")
@@ -39,6 +45,7 @@ public class UserRestController {
                             schema = @Schema(implementation = Map.class))
             )
     })
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @PostMapping("/owner")
     public ResponseEntity<UserResponseDto> saveOwner(@Valid @RequestBody OwnerRequestDto ownerRequestDto) {
         UserResponseDto response = userHandler.saveOwner(ownerRequestDto);
@@ -56,7 +63,9 @@ public class UserRestController {
                     content = @Content
             )
     })
+
     @GetMapping("/{id}")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<UserResponseDto> getUserById(@PathVariable Long id) {
         UserResponseDto userResponseDto = userHandler.getUserById(id);
         return ResponseEntity.ok(userResponseDto);

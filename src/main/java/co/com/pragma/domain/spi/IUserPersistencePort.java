@@ -6,4 +6,5 @@ public interface IUserPersistencePort {
     UserModel saveUser(UserModel userModel);
     boolean existsByEmail(String email);
     UserModel findUserById(Long id);
+    UserModel findByEmail(String email);
 }
