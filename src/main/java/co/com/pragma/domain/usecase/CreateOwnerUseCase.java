@@ -1,31 +1,32 @@
 package co.com.pragma.domain.usecase;
 
-import co.com.pragma.domain.api.IUserServicePort;
+import co.com.pragma.domain.api.IOwnerServicePort;
 import co.com.pragma.domain.exception.DomainException;
 import co.com.pragma.domain.exception.NoDataFoundException;
 import co.com.pragma.domain.model.UserModel;
 import co.com.pragma.domain.spi.IRolePersistencePort;
 import co.com.pragma.domain.spi.IUserPersistencePort;
 import co.com.pragma.domain.spi.IPasswordEncryptPort;
+import co.com.pragma.domain.validation.OwnerValidator;
 
 
-public class UserUseCase implements IUserServicePort {
+public class CreateOwnerUseCase implements IOwnerServicePort {
 
     private final IUserPersistencePort userPersistencePort;
     private final IPasswordEncryptPort passwordEncryptPort;
-    private final UserValidator userValidator;
+    private final OwnerValidator ownerValidator;
     private final IRolePersistencePort rolePersistencePort;
 
-    public UserUseCase(IUserPersistencePort userPersistencePort, IPasswordEncryptPort passwordEncryptPort, UserValidator userValidator, IRolePersistencePort rolePersistencePort) {
+    public CreateOwnerUseCase(IUserPersistencePort userPersistencePort, IPasswordEncryptPort passwordEncryptPort, OwnerValidator ownerValidator, IRolePersistencePort rolePersistencePort) {
         this.userPersistencePort = userPersistencePort;
         this.passwordEncryptPort = passwordEncryptPort;
-        this.userValidator = userValidator;
+        this.ownerValidator = ownerValidator;
         this.rolePersistencePort = rolePersistencePort;
     }
 
     @Override
-    public UserModel saveUser(UserModel userModel) {
-        userValidator.validate(userModel);
+    public UserModel saveOwner(UserModel userModel) {
+        ownerValidator.validate(userModel);
 
         if (userPersistencePort.existsByEmail(userModel.getEmail())) {
             throw new DomainException("Usuario ya existe");

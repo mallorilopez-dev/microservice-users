@@ -1,5 +1,27 @@
 package co.com.pragma.infrastructure.configuration;
 
+import co.com.pragma.domain.api.IOwnerServicePort;
+import co.com.pragma.domain.api.IEmployeeServicePort;
+
+import co.com.pragma.domain.usecase.CreateOwnerUseCase;
+import co.com.pragma.domain.usecase.CreateEmployeeUseCase;
+
+import co.com.pragma.domain.validation.OwnerValidator;
+import co.com.pragma.domain.validation.EmployeeValidator;
+
+import co.com.pragma.domain.spi.IPasswordEncryptPort;
+import co.com.pragma.domain.spi.IRestaurantClientPort;
+import co.com.pragma.domain.spi.IRolePersistencePort;
+import co.com.pragma.domain.spi.IUserPersistencePort;
+
+import co.com.pragma.infrastructure.out.feign.adapter.RestaurantClientAdapter;
+import co.com.pragma.infrastructure.out.feign.client.IRestaurantFeignClient;
+import co.com.pragma.infrastructure.out.jpa.adapter.BCryptPasswordEncryptor;
+import co.com.pragma.infrastructure.out.jpa.adapter.RoleJpaAdapter;
+import co.com.pragma.infrastructure.out.jpa.adapter.UserJpaAdapter;
+import co.com.pragma.infrastructure.out.jpa.mapper.IUserEntityMapper;
+import co.com.pragma.infrastructure.out.jpa.repository.IRoleRepository;
+import co.com.pragma.infrastructure.out.jpa.repository.IUserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -8,33 +30,60 @@ import org.springframework.context.annotation.Configuration;
 @RequiredArgsConstructor
 public class BeanConfiguration {
 
-    private final co.com.pragma.infrastructure.out.jpa.repository.IUserRepository userRepository;
-    private final co.com.pragma.infrastructure.out.jpa.mapper.IUserEntityMapper userEntityMapper;
-    private final co.com.pragma.infrastructure.out.jpa.adapter.BCryptPasswordEncryptor bCryptPasswordEncryptor;
-    private final co.com.pragma.infrastructure.out.jpa.repository.IRoleRepository roleRepository;
+    private final IUserRepository userRepository;
+    private final IUserEntityMapper userEntityMapper;
+    private final BCryptPasswordEncryptor bCryptPasswordEncryptor;
+    private final IRoleRepository roleRepository;
+    private final IRestaurantFeignClient iRestaurantFeignClient;
 
     @Bean
-    public co.com.pragma.domain.spi.IUserPersistencePort userPersistencePort() {
-        return new co.com.pragma.infrastructure.out.jpa.adapter.UserJpaAdapter(userRepository, userEntityMapper);
+    public IUserPersistencePort userPersistencePort() {
+        return new UserJpaAdapter(userRepository, userEntityMapper);
     }
 
     @Bean
-    public co.com.pragma.domain.usecase.UserValidator userValidator() {
-        return new co.com.pragma.domain.usecase.UserValidator();
+    public IRolePersistencePort rolePersistencePort() {
+        return new RoleJpaAdapter(roleRepository);
     }
 
     @Bean
-    public co.com.pragma.domain.spi.IRolePersistencePort rolePersistencePort() {
-        return new co.com.pragma.infrastructure.out.jpa.adapter.RoleJpaAdapter(roleRepository);
+    public IRestaurantClientPort restaurantClientPort() {
+        return new RestaurantClientAdapter(iRestaurantFeignClient);
     }
 
     @Bean
-    public co.com.pragma.domain.api.IUserServicePort userServicePort() {
-        return new co.com.pragma.domain.usecase.UserUseCase(userPersistencePort(), bCryptPasswordEncryptor, userValidator(), rolePersistencePort());
-    }
-
-    @Bean
-    public co.com.pragma.domain.spi.IPasswordEncryptPort passwordEncryptPort() {
+    public IPasswordEncryptPort passwordEncryptPort() {
         return bCryptPasswordEncryptor;
+    }
+
+    @Bean
+    public OwnerValidator ownerValidator() {
+        return new OwnerValidator();
+    }
+
+    @Bean
+    public IOwnerServicePort ownerServicePort() {
+        return new CreateOwnerUseCase(
+                userPersistencePort(),
+                passwordEncryptPort(),
+                ownerValidator(),
+                rolePersistencePort()
+        );
+    }
+
+    @Bean
+    public EmployeeValidator employeeValidator() {
+        return new EmployeeValidator();
+    }
+
+    @Bean
+    public IEmployeeServicePort employeeServicePort() {
+        return new CreateEmployeeUseCase(
+                employeeValidator(),
+                restaurantClientPort(),
+                userPersistencePort(),
+                rolePersistencePort(),
+                passwordEncryptPort()
+        );
     }
 }

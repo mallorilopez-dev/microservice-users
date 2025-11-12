@@ -13,11 +13,12 @@ public class UserModel {
     private String password;
     private String role;
     private Long idRol;
+    private Long restaurantId;
 
     public UserModel() {
     }
 
-    public UserModel(Long id, String name, String lastName, String document, String phone, LocalDate birthDate, String email, String password, String role, Long idRol) {
+    public UserModel(Long id, String name, String lastName, String document, String phone, LocalDate birthDate, String email, String password, String role, Long idRol, Long restaurantId) {
         this.id = id;
         this.name = name;
         this.lastName = lastName;
@@ -28,6 +29,7 @@ public class UserModel {
         this.password = password;
         this.role = role;
         this.idRol = idRol;
+        this.restaurantId = restaurantId;
     }
 
 
@@ -95,9 +97,7 @@ public class UserModel {
         this.password = password;
     }
 
-    public String getRole() {
-        return role;
-    }
+    public String getRole() {return role;}
 
     public void setRole(String role) {
         this.role = role;
@@ -110,4 +110,8 @@ public class UserModel {
     public void setIdRol(Long idRol) {
         this.idRol = idRol;
     }
+
+    public Long getRestaurantId() {return restaurantId;}
+
+    public void setRestaurantId(Long restaurantId) {this.restaurantId = restaurantId;}
 }

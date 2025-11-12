@@ -51,4 +51,7 @@ public class UserEntity {
 
     @Column(nullable = false)
     private Long idRol;
+
+    @Column(nullable = false)
+    private Long restaurantId;
 }

@@ -1,5 +1,6 @@
 package co.com.pragma.infrastructure.input.rest;
 
+import co.com.pragma.application.dto.request.EmployeeRequestDto;
 import co.com.pragma.application.dto.request.OwnerRequestDto;
 import co.com.pragma.application.dto.response.UserResponseDto;
 import co.com.pragma.application.handler.IUserHandler;
@@ -69,5 +70,29 @@ public class UserRestController {
     public ResponseEntity<UserResponseDto> getUserById(@PathVariable Long id) {
         UserResponseDto userResponseDto = userHandler.getUserById(id);
         return ResponseEntity.ok(userResponseDto);
+    }
+
+    @Operation(summary = "Agregar un nuevo empleado")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Empleado creado exitosamente",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = UserResponseDto.class))
+            ),
+            @ApiResponse(responseCode = "400", description = "Solicitud inválida (error de validación)",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = Map.class))
+            ),
+
+            @ApiResponse(responseCode = "409", description = "Conflicto de negocio (ej. email ya existe)",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = Map.class))
+            )
+    })
+    @PreAuthorize("hasRole('PROPIETARIO')")
+    @PostMapping("/employee")
+    public ResponseEntity<UserResponseDto> saveEmployee(@Valid @RequestBody EmployeeRequestDto employeeRequestDto) {
+        UserResponseDto response = userHandler.saveEmployee(employeeRequestDto);
+
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 }

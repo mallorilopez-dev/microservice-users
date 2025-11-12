@@ -1,4 +1,4 @@
-package co.com.pragma.domain.usecase;
+package co.com.pragma.domain.validation;
 
 import co.com.pragma.domain.exception.DomainException;
 import co.com.pragma.domain.model.UserModel;
@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import java.time.Period;
 
 
-public class UserValidator {
+public class OwnerValidator {
 
     public void validate(UserModel userModel) {
         if (userModel == null) {
