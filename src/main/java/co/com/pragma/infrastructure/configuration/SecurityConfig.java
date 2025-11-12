@@ -74,7 +74,7 @@ public class SecurityConfig {
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
                 .authorizeRequests()
-                .antMatchers("/auth/login", "/swagger-ui/**", "/v3/api-docs/**", "/error" ).permitAll()
+                .antMatchers("/auth/login", "/swagger-ui/**", "/v3/api-docs/**", "/error", "/api/v1/user/customer" ).permitAll()
                 .anyRequest().authenticated()
                 .and()
                 .exceptionHandling()

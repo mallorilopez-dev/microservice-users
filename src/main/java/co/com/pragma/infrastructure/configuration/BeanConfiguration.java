@@ -1,11 +1,14 @@
 package co.com.pragma.infrastructure.configuration;
 
+import co.com.pragma.domain.api.ICustomerServicePort;
 import co.com.pragma.domain.api.IOwnerServicePort;
 import co.com.pragma.domain.api.IEmployeeServicePort;
 
+import co.com.pragma.domain.usecase.CreateCustomerUseCase;
 import co.com.pragma.domain.usecase.CreateOwnerUseCase;
 import co.com.pragma.domain.usecase.CreateEmployeeUseCase;
 
+import co.com.pragma.domain.validation.CustomerValidator;
 import co.com.pragma.domain.validation.OwnerValidator;
 import co.com.pragma.domain.validation.EmployeeValidator;
 
@@ -81,6 +84,20 @@ public class BeanConfiguration {
         return new CreateEmployeeUseCase(
                 employeeValidator(),
                 restaurantClientPort(),
+                userPersistencePort(),
+                rolePersistencePort(),
+                passwordEncryptPort()
+        );
+    }
+
+    @Bean
+    public CustomerValidator customerValidator() {
+        return new CustomerValidator();
+    }
+    @Bean
+    public ICustomerServicePort customerServicePort() {
+        return new CreateCustomerUseCase(
+                customerValidator(),
                 userPersistencePort(),
                 rolePersistencePort(),
                 passwordEncryptPort()

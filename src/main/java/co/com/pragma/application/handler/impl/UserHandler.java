@@ -1,11 +1,13 @@
 package co.com.pragma.application.handler.impl;
 
+import co.com.pragma.application.dto.request.CustomerRequestDto;
 import co.com.pragma.application.dto.request.EmployeeRequestDto;
 import co.com.pragma.application.dto.request.OwnerRequestDto;
 import co.com.pragma.application.dto.response.UserResponseDto;
 import co.com.pragma.application.handler.IUserHandler;
 import co.com.pragma.application.mapper.IUserRequestMapper;
 import co.com.pragma.application.mapper.IUserResponseMapper;
+import co.com.pragma.domain.api.ICustomerServicePort;
 import co.com.pragma.domain.api.IEmployeeServicePort;
 import co.com.pragma.domain.api.IOwnerServicePort;
 import co.com.pragma.domain.model.UserModel;
@@ -28,6 +30,7 @@ public class UserHandler implements IUserHandler {
     private final IUserResponseMapper userResponseMapper;
     private final IUserPersistencePort iUserPersistencePort;
     private final IEmployeeServicePort iEmployeeServicePort;
+    private final ICustomerServicePort iCustomerServicePort;
 
     @Override
     public UserResponseDto saveOwner(OwnerRequestDto ownerRequestDto) {
@@ -47,6 +50,14 @@ public class UserHandler implements IUserHandler {
         UserModel userModel = userRequestMapper.toUserModel(employeeRequestDto);
         Long userIdFromToken = getUserIdFromToken();
         UserModel savedModel = iEmployeeServicePort.saveEmployee(userModel, userIdFromToken);
+
+        return userResponseMapper.toResponse(savedModel);
+    }
+
+    @Override
+    public UserResponseDto saveCustomer(CustomerRequestDto customerRequestDto) {
+        UserModel userModel = userRequestMapper.toUserModel(customerRequestDto);
+        UserModel savedModel = iCustomerServicePort.saveCustomer(userModel);
 
         return userResponseMapper.toResponse(savedModel);
     }

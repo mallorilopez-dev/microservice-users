@@ -1,5 +1,6 @@
 package co.com.pragma.infrastructure.input.rest;
 
+import co.com.pragma.application.dto.request.CustomerRequestDto;
 import co.com.pragma.application.dto.request.EmployeeRequestDto;
 import co.com.pragma.application.dto.request.OwnerRequestDto;
 import co.com.pragma.application.dto.response.UserResponseDto;
@@ -92,6 +93,30 @@ public class UserRestController {
     @PostMapping("/employee")
     public ResponseEntity<UserResponseDto> saveEmployee(@Valid @RequestBody EmployeeRequestDto employeeRequestDto) {
         UserResponseDto response = userHandler.saveEmployee(employeeRequestDto);
+
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    @Operation(summary = "Agregar un nuevo cliente")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Cliente creado exitosamente",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = UserResponseDto.class))
+            ),
+            @ApiResponse(responseCode = "400", description = "Solicitud inválida (error de validación)",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = Map.class))
+            ),
+
+            @ApiResponse(responseCode = "409", description = "Conflicto de negocio (ej. email ya existe)",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = Map.class))
+            )
+    })
+
+    @PostMapping("/customer")
+    public ResponseEntity<UserResponseDto> saveCustomer(@Valid @RequestBody CustomerRequestDto customerRequestDto) {
+        UserResponseDto response = userHandler.saveCustomer(customerRequestDto);
 
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
