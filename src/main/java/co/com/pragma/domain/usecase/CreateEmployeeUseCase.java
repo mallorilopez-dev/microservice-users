@@ -57,7 +57,6 @@ public class CreateEmployeeUseCase implements IEmployeeServicePort {
         }
 
         Boolean ownerHasRestaurant = irestaurantClientPort.existsByOwnerIdAndRestaurantId(OwnerIdFromToken, userModel.getRestaurantId());
-        System.out.println("Mallo si existe relacion restaurantId con user: " + ownerHasRestaurant);
         if (ownerHasRestaurant == null) {
             throw new DomainException("Error de comunicación: No se pudo verificar la información del restaurante.");
         }
